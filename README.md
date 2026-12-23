@@ -87,6 +87,15 @@ still opens. Then log out and confirm it does not.
 
 The strong prompt never says how to fix the bug. It describes the result and the check, and leaves the method to Claude.
 
+### Optional lines for any prompt
+
+| When you want to | Add this line |
+|---|---|
+| Limit the time | "Aim for about 20 minutes." On long tasks, check that it finished, because it can stop early |
+| Get a quick draft | "A quick rough version is fine." |
+| Get polished work | "Other people will see this, so review it once more before you finish." |
+| Know the wait | "Before you start, tell me roughly how long this will take." |
+
 ## How to use the prompts
 
 Copy a prompt, replace the text in [brackets], and send it. Prompts 3, 7 and 9 need Claude Code. The others also work in the Claude app, as long as you attach the files Claude needs.
@@ -138,12 +147,14 @@ This one needs Claude Code and [Remotion](https://www.remotion.dev/), a tool tha
 
 ```text
 The attached screenshots come from a video whose editing
-style I like. Study the layout, colours, fonts, captions and
-spacing, and write them down as a short style guide.
+style I like. Using Remotion, make my video, [your clip and
+script], look like it came from the same editor, and make
+the style reusable for my next videos.
 
-Then build a reusable Remotion template in that style and
-use it for my video: [your clip and script]. Use my own name
-and content. Do not copy the creator's logo, footage or text.
+I will judge it by placing your frames next to the
+screenshots: layout, colours, fonts, captions and spacing
+should feel the same. Use my own name and content. Do not
+copy the creator's logo, footage or text.
 
 Show me three still frames first, and wait for my approval
 before you render the full video.
@@ -228,10 +239,12 @@ Steps to repeat it: [steps]
 
 The full error message is attached.
 
-Find the root cause before you change anything, and show me
-the evidence for it. Then make the smallest fix that solves
-it, and add a test that would have caught it. If you are not
-sure of the cause, tell me what you would check next.
+Find the root cause and fix it. It is fixed when the steps
+above give the expected result, a new test fails without
+your fix and passes with it, and all other tests still pass.
+
+Keep the change small, and show me the evidence for the root
+cause. If you are not sure of it, say so instead of guessing.
 ```
 
 ### Prompt 9: Understand an unfamiliar codebase
@@ -381,4 +394,4 @@ The last sentence keeps the test fair, because this slowdown has already been di
 - [CLAUDE.md documentation](https://code.claude.com/docs/en/memory)
 - [Python-Markdown](https://github.com/Python-Markdown/markdown), the open-source library in the test
 
-The three principles, the model table and several testing rules are adapted from the article. The other prompts and rules are my own. This guide is independent and is not endorsed by Anthropic. Last checked on 23 December 2026.
+The three principles, the model table, the optional lines, several prompts and several testing rules are adapted from the article. The other prompts and rules are my own. This guide is independent and is not endorsed by Anthropic. Last checked on 23 December 2026.
